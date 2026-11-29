@@ -1,0 +1,996 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Anggrek | Anggrek Bondowoso</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ungu: #8065a8;
+            --ungu-muda: #eae3f1;
+            --hijau: #2c4036;
+            --putih: #ffffff;
+            --hitam: #222222;
+            --abu: #777777;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #ffffff;
+            color: var(--hitam);
+        }
+
+        /* NAVBAR */
+        header {
+            width: 100%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .navbar {
+            max-width: 1400px;
+            margin: auto;
+            min-height: 85px;
+            padding: 10px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img {
+            width: 145px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--hijau);
+            padding: 10px 18px;
+            border-radius: 30px;
+            transition: 0.3s;
+            font-size: 17px;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: var(--hijau);
+            color: white;
+        }
+
+        /* JUDUL KATALOG */
+        .catalog-header {
+            text-align: center;
+            padding: 60px 20px 45px;
+        }
+
+        .catalog-header h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .catalog-header p {
+            color: #666;
+            font-size: 17px;
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .title-line {
+            width: 130px;
+            height: 3px;
+            background: var(--ungu);
+            margin: 18px auto;
+        }
+
+        /* SEARCH */
+        .catalog-tools {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 30px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            padding: 12px 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            background: white;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            font-family: inherit;
+            background: transparent;
+        }
+
+        .search-box span {
+            font-size: 20px;
+        }
+
+        /* FILTER */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .filter-buttons button {
+            padding: 10px 24px;
+            border: 1px solid var(--hijau);
+            border-radius: 30px;
+            background: white;
+            color: var(--hijau);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .filter-buttons button:hover,
+        .filter-buttons button.active {
+            background: var(--hijau);
+            color: white;
+        }
+
+        /* SECTION PRODUK */
+        .catalog-section {
+            max-width: 1400px;
+            margin: auto;
+            padding: 0 35px 70px;
+        }
+
+        .section-title {
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px 30px;
+        }
+
+        /* CARD PRODUK */
+        .product-card {
+            min-width: 0;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            position: relative;
+            width: 100%;
+            height: 310px;
+            border-radius: 15px;
+            background: #ffffff;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.17);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            padding: 15px;
+            object-fit: contain;
+            transition: transform 0.4s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        /* TOMBOL DETAIL */
+        .detail-button {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            text-decoration: none;
+            color: black;
+            background: rgba(255,255,255,0.92);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .detail-button:hover {
+            background: var(--hijau);
+            color: white;
+        }
+
+        .product-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 8px 0;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .product-status {
+            font-size: 15px;
+            font-weight: bold;
+            color: #345b70;
+            white-space: nowrap;
+        }
+
+        /* PRODUK TIDAK TERSEDIA */
+        .unavailable-section {
+            margin-top: 75px;
+        }
+
+        .unavailable-card .product-image img {
+            filter: grayscale(100%);
+            opacity: 0.8;
+        }
+
+        .unavailable-card .product-status {
+            color: red;
+        }
+
+        /* LABEL */
+        .status-label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 8px 13px;
+            border-radius: 20px;
+            background: var(--hijau);
+            color: white;
+            font-size: 12px;
+            z-index: 2;
+        }
+
+        .unavailable-card .status-label {
+            background: #777777;
+        }
+
+        .empty-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            color: #777;
+            font-size: 18px;
+            grid-column: 1 / -1;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--hijau);
+            color: white;
+            padding: 65px 35px 25px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-logo img {
+            width: 190px;
+            max-width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #e5e5e5;
+            margin-bottom: 15px;
+        }
+
+        .footer-column h3 {
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: #d9d9d9;
+        }
+
+        .footer-column a {
+            display: block;
+            text-decoration: none;
+            color: #e5e5e5;
+            font-size: 13px;
+            margin-bottom: 13px;
+            transition: 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #c4a6eb;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 45px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.6);
+            font-size: 12px;
+            color: #dddddd;
+        }
+
+        /* WHATSAPP FLOATING */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 75px;
+            height: 75px;
+            z-index: 999;
+            transition: 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* RESPONSIVE TABLET */
+        @media screen and (max-width: 900px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+
+            .product-image {
+                height: 280px;
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navbar {
+                padding: 10px 20px;
+            }
+
+            .nav-menu {
+                gap: 5px;
+            }
+
+            .nav-menu a {
+                font-size: 14px;
+                padding: 9px 12px;
+            }
+        }
+
+        /* RESPONSIVE MOBILE */
+        @media screen and (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .logo img {
+                width: 125px;
+            }
+
+            .nav-menu {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .nav-menu a {
+                font-size: 13px;
+                padding: 8px 12px;
+            }
+
+            .catalog-header {
+                padding: 40px 20px 30px;
+            }
+
+            .catalog-header h1 {
+                font-size: 29px;
+            }
+
+            .catalog-header p {
+                font-size: 14px;
+            }
+
+            .catalog-tools {
+                padding: 0 20px;
+                margin-bottom: 30px;
+            }
+
+            .filter-buttons {
+                gap: 8px;
+            }
+
+            .filter-buttons button {
+                font-size: 13px;
+                padding: 9px 15px;
+            }
+
+            .catalog-section {
+                padding: 0 18px 50px;
+            }
+
+            .section-title {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 25px 14px;
+            }
+
+            .product-image {
+                height: 200px;
+                border-radius: 12px;
+            }
+
+            .product-image img {
+                padding: 8px;
+            }
+
+            .detail-button {
+                bottom: 8px;
+                right: 8px;
+                font-size: 11px;
+                padding: 6px 9px;
+            }
+
+            .status-label {
+                top: 8px;
+                left: 8px;
+                padding: 5px 8px;
+                font-size: 10px;
+            }
+
+            .product-info {
+                padding: 10px 3px 0;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .product-name {
+                font-size: 15px;
+            }
+
+            .product-price {
+                font-size: 13px;
+            }
+
+            .product-status {
+                font-size: 13px;
+            }
+
+            .unavailable-section {
+                margin-top: 50px;
+            }
+
+            footer {
+                padding: 45px 22px 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 30px 20px;
+            }
+
+            .footer-logo img {
+                width: 145px;
+            }
+
+            .footer-logo p,
+            .footer-column a {
+                font-size: 12px;
+            }
+
+            .footer-column h3 {
+                font-size: 12px;
+            }
+
+            .footer-bottom {
+                margin-top: 30px;
+            }
+
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+
+        @media screen and (max-width: 380px) {
+            .product-image {
+                height: 165px;
+            }
+
+            .product-name {
+                font-size: 14px;
+            }
+
+            .product-price {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                <img src="assets/logo_ungu.png" alt="Logo Anggrek Bondowoso">
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="katalog.html" class="active">Katalog</a></li>
+                <li><a href="perawatan.html">Perawatan</a></li>
+                <li><a href="tentang.html">Tentang</a></li>
+                <li><a href="hubungi.html">Hubungi Kami</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <!-- HEADER KATALOG -->
+    <section class="catalog-header">
+        <h1>Katalog Produk</h1>
+        <div class="title-line"></div>
+        <p>
+            Temukan berbagai pilihan anggrek dengan karakteristik dan keindahan
+            yang berbeda. Pilih tanaman yang sesuai untuk mempercantik ruangan
+            maupun lingkungan rumah Anda.
+        </p>
+    </section>
+
+    <!-- SEARCH DAN FILTER -->
+    <section class="catalog-tools">
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari tanaman anggrek...">
+            <span>⌕</span>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="active" onclick="filterProducts('all', this)">Semua Produk</button>
+            <button onclick="filterProducts('available', this)">Tersedia</button>
+            <button onclick="filterProducts('unavailable', this)">Tidak Tersedia</button>
+        </div>
+
+    </section>
+
+    <!-- PRODUK TERSEDIA -->
+    <section class="catalog-section">
+
+        <h2 class="section-title" id="availableTitle">Koleksi Anggrek</h2>
+
+        <div class="product-grid" id="availableGrid">
+
+            <!-- PRODUK 1 -->
+            <article class="product-card" data-status="available" data-name="Airy Peach">
+                <div class="product-image">
+                    <span class="status-label">Tersedia</span>
+                    <img src="assets/orchid-1.png" alt="Anggrek Airy Peach 1">
+                    <a href="detail.html?produk=1" class="detail-button">Lihat detail ›</a>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-name">Airy Peach</p>
+                        <p class="product-price">Rp. 10.000.000</p>
+                    </div>
+                    <p class="product-status">Tersedia</p>
+                </div>
+            </article>
+
+            <!-- PRODUK 2 -->
+            <article class="product-card" data-status="available" data-name="Airy Peach">
+                <div class="product-image">
+                    <span class="status-label">Tersedia</span>
+                    <img src="assets/orchid-2.png" alt="Anggrek Airy Peach 2">
+                    <a href="detail.html?produk=2" class="detail-button">Lihat detail ›</a>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-name">Airy Peach</p>
+                        <p class="product-price">Rp. 10.000.000</p>
+                    </div>
+                    <p class="product-status">Tersedia</p>
+                </div>
+            </article>
+
+            <!-- PRODUK 3 -->
+            <article class="product-card" data-status="available" data-name="Airy Peach">
+                <div class="product-image">
+                    <span class="status-label">Tersedia</span>
+                    <img src="assets/orchid-3.png" alt="Anggrek Airy Peach 3">
+                    <a href="detail.html?produk=3" class="detail-button">Lihat detail ›</a>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-name">Airy Peach</p>
+                        <p class="product-price">Rp. 10.000.000</p>
+                    </div>
+                    <p class="product-status">Tersedia</p>
+                </div>
+            </article>
+
+            <!-- PRODUK 4 -->
+            <article class="product-card" data-status="available" data-name="Airy Peach">
+                <div class="product-image">
+                    <span class="status-label">Tersedia</span>
+                    <img src="assets/orchid-4.png" alt="Anggrek Airy Peach 4">
+                    <a href="detail.html?produk=4" class="detail-button">Lihat detail ›</a>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-name">Airy Peach</p>
+                        <p class="product-price">Rp. 10.000.000</p>
+                    </div>
+                    <p class="product-status">Tersedia</p>
+                </div>
+            </article>
+
+            <!-- PRODUK 5 -->
+            <article class="product-card" data-status="available" data-name="Airy Peach">
+                <div class="product-image">
+                    <span class="status-label">Tersedia</span>
+                    <img src="assets/orchid-5.png" alt="Anggrek Airy Peach 5">
+                    <a href="detail.html?produk=5" class="detail-button">Lihat detail ›</a>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-name">Airy Peach</p>
+                        <p class="product-price">Rp. 10.000.000</p>
+                    </div>
+                    <p class="product-status">Tersedia</p>
+                </div>
+            </article>
+
+            <!-- PRODUK 6 -->
+            <article class="product-card" data-status="available" data-name="Airy Peach">
+                <div class="product-image">
+                    <span class="status-label">Tersedia</span>
+                    <img src="assets/orchid-6.png" alt="Anggrek Airy Peach 6">
+                    <a href="detail.html?produk=6" class="detail-button">Lihat detail ›</a>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-name">Airy Peach</p>
+                        <p class="product-price">Rp. 10.000.000</p>
+                    </div>
+                    <p class="product-status">Tersedia</p>
+                </div>
+            </article>
+
+            <!-- PRODUK 7 -->
+            <article class="product-card" data-status="available" data-name="Airy Peach">
+                <div class="product-image">
+                    <span class="status-label">Tersedia</span>
+                    <img src="assets/orchid-7.png" alt="Anggrek Airy Peach 7">
+                    <a href="detail.html?produk=7" class="detail-button">Lihat detail ›</a>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-name">Airy Peach</p>
+                        <p class="product-price">Rp. 10.000.000</p>
+                    </div>
+                    <p class="product-status">Tersedia</p>
+                </div>
+            </article>
+
+            <!-- PRODUK 8 -->
+            <article class="product-card" data-status="available" data-name="Airy Peach">
+                <div class="product-image">
+                    <span class="status-label">Tersedia</span>
+                    <img src="assets/orchid-8.png" alt="Anggrek Airy Peach 8">
+                    <a href="detail.html?produk=8" class="detail-button">Lihat detail ›</a>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-name">Airy Peach</p>
+                        <p class="product-price">Rp. 10.000.000</p>
+                    </div>
+                    <p class="product-status">Tersedia</p>
+                </div>
+            </article>
+
+            <!-- PRODUK 9 -->
+            <article class="product-card" data-status="available" data-name="Airy Peach">
+                <div class="product-image">
+                    <span class="status-label">Tersedia</span>
+                    <img src="assets/orchid-9.png" alt="Anggrek Airy Peach 9">
+                    <a href="detail.html?produk=9" class="detail-button">Lihat detail ›</a>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <p class="product-name">Airy Peach</p>
+                        <p class="product-price">Rp. 10.000.000</p>
+                    </div>
+                    <p class="product-status">Tersedia</p>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="empty-message" id="emptyAvailable">
+            Produk tidak ditemukan.
+        </p>
+
+        <!-- PRODUK TIDAK TERSEDIA -->
+        <div class="unavailable-section" id="unavailableSection">
+
+            <h2 class="section-title">Tidak Tersedia</h2>
+
+            <div class="product-grid" id="unavailableGrid">
+
+                <!-- PRODUK 10 -->
+                <article class="product-card unavailable-card" data-status="unavailable" data-name="Airy Peach">
+                    <div class="product-image">
+                        <span class="status-label">Tidak Tersedia</span>
+                        <img src="assets/close1.png" alt="Anggrek Airy Peach tidak tersedia 1">
+                        <a href="detail.html?produk=10" class="detail-button">Lihat detail ›</a>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <p class="product-name">Airy Peach</p>
+                            <p class="product-price">Rp. 10.000.000</p>
+                        </div>
+                        <p class="product-status">Tidak Tersedia</p>
+                    </div>
+                </article>
+
+                <!-- PRODUK 11 -->
+                <article class="product-card unavailable-card" data-status="unavailable" data-name="Airy Peach">
+                    <div class="product-image">
+                        <span class="status-label">Tidak Tersedia</span>
+                        <img src="assets/close2.png" alt="Anggrek Airy Peach tidak tersedia 2">
+                        <a href="detail.html?produk=11" class="detail-button">Lihat detail ›</a>
+                    </div>
+                    <div class="product-info">
+                <div>
+                        <p class="product-name">Airy Peach</p>
+                        <p class="product-price">Rp. 10.000.000</p>
+                    </div>
+                    <p class="product-status">Tidak Tersedia</p>
+                </div>
+                </article>
+
+                <!-- PRODUK 12 -->
+                <article class="product-card unavailable-card" data-status="unavailable" data-name="Airy Peach">
+                    <div class="product-image">
+                        <span class="status-label">Tidak Tersedia</span>
+                        <img src="assets/close3.png" alt="Anggrek Airy Peach tidak tersedia 3">
+                        <a href="detail.html?produk=12" class="detail-button">Lihat detail ›</a>
+                    </div>
+                    <div class="product-info">
+                    <div>
+                        <p class="product-name">Airy Peach</p>
+                        <p class="product-price">Rp. 10.000.000</p>
+                    </div>
+                    <p class="product-status">Tidak Tersedia</p>
+                    </div>
+                </article>
+
+            </div>
+
+            <p class="empty-message" id="emptyUnavailable">
+                Tidak ada produk yang ditemukan.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-container">
+
+            <!-- LOGO DAN DESKRIPSI -->
+            <div class="footer-logo">
+                <img src="assets/logo_putih.png" alt="Logo Anggrek Bondowoso">
+
+                <p>Indahnya Anggrek, Tumbuh Dari Perhatian</p>
+
+                <p>
+                    Menyediakan tanaman anggrek pilihan untuk mempercantik
+                    rumah dan lingkungan Anda.
+                </p>
+            </div>
+
+            <!-- NAVIGASI -->
+            <div class="footer-column">
+                <h3>HALAMAN LAIN</h3>
+                <a href="index.html">Beranda</a>
+                <a href="katalog.html">Katalog</a>
+                <a href="perawatan.html">Perawatan</a>
+                <a href="tentang.html">Tentang</a>
+                <a href="hubungi.html">Kontak Kami</a>
+            </div>
+
+            <!-- KONTAK -->
+            <div class="footer-column">
+                <h3>KONTAK</h3>
+                <a href="https://wa.me/6285233766957">☎ 085233766957</a>
+                <a href="mailto:anggrekbondowoso@gmail.com">
+                    ✉ anggrekbondowoso@gmail.com
+                </a>
+            </div>
+
+            <!-- SOSIAL MEDIA -->
+            <div class="footer-column">
+                <h3>SOSIAL MEDIA</h3>
+                <a href="https://www.instagram.com/anggrekbondowoso/" target="_blank">
+                    ◎ @anggrekbondowoso
+                </a>
+                <a href="https://www.tiktok.com/@anggrek_bondowoso" target="_blank">
+                    ♪ @anggrek_bondowoso
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            Copyright 2026 Anggrek Bondowoso. All Rights Reserved.
+        </div>
+
+    </footer>
+
+    <!-- WHATSAPP FLOATING -->
+    <a
+        href="https://wa.me/6285233766957"
+        class="whatsapp-float"
+        target="_blank"
+        aria-label="Hubungi Anggrek Bondowoso melalui WhatsApp"
+    >
+        <img src="assets/wa.png" alt="WhatsApp">
+    </a>
+
+    <!-- JAVASCRIPT INTERAKTIF -->
+    <script>
+
+        let currentFilter = "all";
+
+        // FILTER PRODUK
+        function filterProducts(filter, button) {
+
+            currentFilter = filter;
+
+            document.querySelectorAll(".filter-buttons button").forEach(btn => {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            const availableSection = document.getElementById("availableTitle");
+            const unavailableSection = document.getElementById("unavailableSection");
+
+            if (filter === "all") {
+                availableSection.style.display = "block";
+                document.getElementById("availableGrid").style.display = "grid";
+                unavailableSection.style.display = "block";
+            }
+
+            else if (filter === "available") {
+                availableSection.style.display = "block";
+                document.getElementById("availableGrid").style.display = "grid";
+                unavailableSection.style.display = "none";
+            }
+
+            else if (filter === "unavailable") {
+                availableSection.style.display = "none";
+                document.getElementById("availableGrid").style.display = "none";
+                unavailableSection.style.display = "block";
+            }
+
+            searchProducts();
+        }
+
+        // SEARCH PRODUK
+        document.getElementById("searchInput").addEventListener("input", searchProducts);
+
+        function searchProducts() {
+
+            const keyword = document.getElementById("searchInput").value.toLowerCase();
+
+            const availableProducts = document.querySelectorAll("#availableGrid .product-card");
+            const unavailableProducts = document.querySelectorAll("#unavailableGrid .product-card");
+
+            let availableCount = 0;
+            let unavailableCount = 0;
+
+            availableProducts.forEach(product => {
+
+                const name = product.dataset.name.toLowerCase();
+                const matches = name.includes(keyword);
+
+                const shouldShow = matches && currentFilter !== "unavailable";
+
+                product.style.display = shouldShow ? "" : "none";
+
+                if (shouldShow) availableCount++;
+            });
+
+            unavailableProducts.forEach(product => {
+
+                const name = product.dataset.name.toLowerCase();
+                const matches = name.includes(keyword);
+
+                const shouldShow = matches && currentFilter !== "available";
+
+                product.style.display = shouldShow ? "" : "none";
+
+                if (shouldShow) unavailableCount++;
+            });
+
+            document.getElementById("emptyAvailable").style.display =
+                availableCount === 0 && currentFilter !== "unavailable"
+                ? "block" : "none";
+
+            document.getElementById("emptyUnavailable").style.display =
+                unavailableCount === 0 && currentFilter !== "available"
+                ? "block" : "none";
+
+            if (currentFilter === "all") {
+                document.getElementById("availableTitle").style.display = "block";
+                document.getElementById("unavailableSection").style.display = "block";
+            }
+        }
+
+    </script>
+
+</body>
+</html>

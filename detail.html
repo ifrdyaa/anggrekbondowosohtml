@@ -1,0 +1,1053 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detail Produk | Anggrek Bondowoso</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+    --purple: #8066a8;
+    --purple-dark: #6e5897;
+    --green: #2c4036;
+    --green-dark: #20362d;
+    --cream: #f5f0fa;
+    --white: #ffffff;
+    --text: #242522;
+    --muted: #72746f;
+    --shadow: 0 8px 25px rgba(0,0,0,0.13);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--serif);
+    background: var(--white);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    width: 100%;
+    min-height: 82px;
+    padding: 12px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand img {
+    width: 145px;
+    height: auto;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 2vw, 25px);
+}
+
+.nav a {
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 16px;
+    transition: 0.25s;
+    white-space: nowrap;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: var(--green);
+    color: white;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    color: var(--green);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* =========================
+   DETAIL PAGE
+========================= */
+
+.detail-page {
+    padding: 55px 5% 80px;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.page-title h1 {
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 600;
+    margin: 0;
+}
+
+.page-title::after {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 2px;
+    background: var(--purple);
+    margin: 18px auto 0;
+}
+
+/* Detail layout */
+
+.detail-layout {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.detail-image {
+    width: 100%;
+    height: 480px;
+    background: #f8f6fa;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.detail-image img {
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    object-fit: contain;
+}
+
+.detail-copy {
+    padding: 10px 0;
+}
+
+.detail-copy h2 {
+    color: var(--purple);
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.2;
+    margin: 0 0 35px;
+}
+
+.detail-copy .product-price {
+    font-size: 24px;
+    color: var(--green);
+    font-weight: 700;
+    margin: 0 0 25px;
+}
+
+.detail-info {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 16px 12px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.detail-info dt {
+    font-weight: 700;
+}
+
+.detail-info dd {
+    margin: 0;
+}
+
+.product-status {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.product-status.available {
+    color: #286154;
+}
+
+.product-status.unavailable {
+    color: #c42c2c;
+}
+
+.detail-description {
+    color: var(--muted);
+    font: 15px/1.7 var(--sans);
+    margin-top: 28px;
+}
+
+/* WhatsApp button */
+
+.whatsapp-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 14px 24px;
+    background: var(--green);
+    color: white;
+    border-radius: 30px;
+    margin-top: 28px;
+    font: 600 14px var(--sans);
+    transition: 0.25s;
+}
+
+.whatsapp-button:hover {
+    background: var(--green-dark);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   RECOMMENDATIONS
+========================= */
+
+.recommendation-section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 0 2% 30px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: clamp(27px, 3vw, 38px);
+    margin: 0;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 100px;
+    height: 2px;
+    background: var(--purple);
+    margin: 16px auto 0;
+}
+
+.product-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    min-width: 0;
+}
+
+.product-image {
+    position: relative;
+    height: 270px;
+    background: #f8f6fa;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    object-fit: contain;
+}
+
+.product-detail-link {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255,255,255,0.95);
+    padding: 9px 12px;
+    border-radius: 25px;
+    font: 600 12px var(--sans);
+    transition: 0.2s;
+}
+
+.product-detail-link:hover {
+    background: var(--green);
+    color: white;
+}
+
+.product-card h3 {
+    font-size: 18px;
+    margin: 14px 0 5px;
+}
+
+.product-card p {
+    font: 14px var(--sans);
+    margin: 5px 0;
+}
+
+.product-card .status {
+    color: #286154;
+    font-weight: 700;
+}
+
+.product-card .status.unavailable {
+    color: #c42c2c;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    background: var(--green);
+    color: #eee;
+    padding: 60px 5% 30px;
+    margin-top: 100px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.2fr 1.2fr;
+    gap: 35px;
+}
+
+.footer-logo {
+    width: 170px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.footer p,
+.footer a {
+    font: 13px/1.7 var(--sans);
+    color: #d5dbd6;
+}
+
+.footer h4 {
+    font: 12px var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 15px;
+}
+
+.footer a:hover {
+    color: white;
+}
+
+.footer-links a {
+    display: inline-block;
+    margin-bottom: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #a8b0aa;
+    margin-top: 40px;
+    padding-top: 20px;
+    font: 12px var(--sans);
+    color: #d5dbd6;
+}
+
+/* =========================
+   WHATSAPP FLOATING
+========================= */
+
+.wa-float {
+    position: fixed;
+    right: 25px;
+    bottom: 24px;
+    z-index: 9999;
+    width: 68px;
+    height: 68px;
+    display: block;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    transition: transform 0.3s ease;
+}
+
+.wa-float img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.wa-float:hover {
+    transform: scale(1.1);
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+
+@media (max-width: 900px) {
+
+    .header {
+        min-height: 72px;
+        padding: 10px 4%;
+    }
+
+    .brand img {
+        width: 130px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: white;
+        box-shadow: var(--shadow);
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .nav.show {
+        display: flex;
+    }
+
+    .nav a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .detail-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .detail-image {
+        height: 380px;
+    }
+
+    .detail-info {
+        grid-template-columns: 125px 1fr;
+        font-size: 16px;
+    }
+
+    .product-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .detail-page {
+        padding: 40px 5% 55px;
+    }
+
+    .page-title {
+        margin-bottom: 35px;
+    }
+
+    .page-title h1 {
+        font-size: 28px;
+    }
+
+    .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-bottom: 65px;
+    }
+
+    .detail-image {
+        height: 330px;
+    }
+
+    .detail-copy h2 {
+        font-size: 34px;
+        margin-bottom: 22px;
+    }
+
+    .detail-copy .product-price {
+        font-size: 21px;
+    }
+
+    .detail-info {
+        grid-template-columns: 120px 1fr;
+        gap: 12px 8px;
+        font-size: 15px;
+    }
+
+    .detail-description {
+        font-size: 14px;
+    }
+
+    .whatsapp-button {
+        width: 100%;
+        text-align: center;
+    }
+
+    .recommendation-section {
+        padding: 0 4%;
+    }
+
+    .section-title {
+        margin-bottom: 30px;
+    }
+
+    .product-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .product-image {
+        height: 190px;
+    }
+
+    .product-card h3 {
+        font-size: 16px;
+    }
+
+    .product-card p {
+        font-size: 12px;
+    }
+
+    .product-detail-link {
+        right: 7px;
+        bottom: 7px;
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
+    .footer {
+        padding: 40px 6% 25px;
+        margin-top: 60px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .footer-logo {
+        width: 145px;
+    }
+
+    .footer-bottom {
+        margin-top: 25px;
+    }
+
+    .wa-float {
+        width: 55px;
+        height: 55px;
+        right: 15px;
+        bottom: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="header">
+
+    <a class="brand" href="index.html">
+        <img src="assets/logo_ungu.png" alt="Logo Anggrek Bondowoso">
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+        ☰
+    </button>
+
+    <nav class="nav" id="mainNav">
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html" class="active">Katalog</a>
+        <a href="perawatan.html">Perawatan</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="kontak.html">Hubungi Kami</a>
+    </nav>
+
+</header>
+
+<!-- =========================
+     DETAIL PRODUK
+========================= -->
+
+<main class="detail-page">
+
+    <div class="page-title">
+        <h1>Detail Produk</h1>
+    </div>
+
+    <section id="productDetail" class="detail-layout">
+        <!-- Detail produk dimuat melalui JavaScript -->
+    </section>
+
+    <!-- =========================
+         REKOMENDASI PRODUK
+    ========================= -->
+
+    <section class="recommendation-section">
+
+        <div class="section-title">
+            <h2>Rekomendasi Produk</h2>
+        </div>
+
+        <div class="product-strip" id="recommendations">
+            <!-- Produk rekomendasi dimuat melalui JavaScript -->
+        </div>
+
+    </section>
+
+</main>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-brand-section">
+            <img
+                class="footer-logo"
+                src="assets/logo_putih.png"
+                alt="Logo Anggrek Bondowoso"
+            >
+
+            <p>Indahnya Anggrek, Tumbuh Dari Perhatian</p>
+
+            <p>
+                Menyediakan tanaman anggrek pilihan untuk mempercantik
+                rumah dan lingkungan Anda.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Halaman Lain</h4>
+
+            <a href="index.html">Beranda</a><br>
+            <a href="katalog.html">Katalog</a><br>
+            <a href="perawatan.html">Perawatan</a><br>
+            <a href="tentang.html">Tentang</a><br>
+            <a href="kontak.html">Kontak Kami</a>
+        </div>
+
+        <div>
+            <h4>Kontak</h4>
+
+            <p>☎ &nbsp;0852-3376-6957</p>
+            <p>✉ &nbsp;anggrekbondowoso@gmail.com</p>
+        </div>
+
+        <div>
+            <h4>Sosial Media</h4>
+
+            <p>◎ &nbsp;@anggrekbondowoso</p>
+            <p>♪ &nbsp;@anggrek_bondowoso</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        Copyright 2026 Anggrek Bondowoso. All Rights Reserved.
+    </div>
+
+</footer>
+
+<!-- =========================
+     WHATSAPP FLOATING
+========================= -->
+
+<a
+    class="wa-float"
+    href="https://wa.me/6285233766957"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Hubungi Anggrek Bondowoso melalui WhatsApp"
+>
+    <img src="assets/wa.png" alt="WhatsApp">
+</a>
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/* =========================
+   DATA PRODUK
+========================= */
+
+const products = [
+    {
+        id: 1,
+        name: 'Airy Peach',
+        price: 'Rp. 10.000.000',
+        image: 'assets/orchid-1.png',
+        available: true,
+        height: '30–50 Cm',
+        plant: '3 Batang'
+    },
+    {
+        id: 2,
+        name: 'Airy Peach',
+        price: 'Rp. 10.000.000',
+        image: 'assets/orchid-2.png',
+        available: true,
+        height: '30–50 Cm',
+        plant: '2 Batang'
+    },
+    {
+        id: 3,
+        name: 'Airy Peach',
+        price: 'Rp. 10.000.000',
+        image: 'assets/orchid-3.png',
+        available: true,
+        height: '35–55 Cm',
+        plant: '3 Batang'
+    },
+    {
+        id: 4,
+        name: 'Airy Peach',
+        price: 'Rp. 10.000.000',
+        image: 'assets/orchid-4.png',
+        available: true,
+        height: '30–50 Cm',
+        plant: '1 Batang'
+    },
+    {
+        id: 5,
+        name: 'Airy Peach',
+        price: 'Rp. 10.000.000',
+        image: 'assets/orchid-5.png',
+        available: true,
+        height: '30–50 Cm',
+        plant: '2 Batang'
+    },
+    {
+        id: 6,
+        name: 'Airy Peach',
+        price: 'Rp. 10.000.000',
+        image: 'assets/orchid-6.png',
+        available: true,
+        height: '30–50 Cm',
+        plant: '3 Batang'
+    },
+    {
+        id: 7,
+        name: 'Airy Peach',
+        price: 'Rp. 10.000.000',
+        image: 'assets/orchid-7.png',
+        available: true,
+        height: '30–50 Cm',
+        plant: '2 Batang'
+    },
+    {
+        id: 8,
+        name: 'Airy Peach',
+        price: 'Rp. 10.000.000',
+        image: 'assets/orchid-8.png',
+        available: true,
+        height: '30–50 Cm',
+        plant: '2 Batang'
+    },
+    {
+        id: 9,
+        name: 'Airy Peach',
+        price: 'Rp. 10.000.000',
+        image: 'assets/orchid-9.png',
+        available: true,
+        height: '30–50 Cm',
+        plant: '3 Batang'
+    },
+    {
+        id: 10,
+        name: 'Airy Peach',
+        price: 'Rp. 10.000.000',
+        image: 'assets/close1.png',
+        available: false,
+        height: '30–50 Cm',
+        plant: '2 Batang'
+    },
+    {
+        id: 11,
+        name: 'Airy Peach',
+        price: 'Rp. 10.000.000',
+        image: 'assets/close2.png',
+        available: false,
+        height: '30–50 Cm',
+        plant: '1 Batang'
+    },
+    {
+        id: 12,
+        name: 'Airy Peach',
+        price: 'Rp. 10.000.000',
+        image: 'assets/close3.png',
+        available: false,
+        height: '30–50 Cm',
+        plant: '2 Batang'
+    }
+];
+
+
+/* =========================
+   MEMBUAT CARD PRODUK
+========================= */
+
+function productCard(product) {
+
+    const statusClass = product.available
+        ? 'available'
+        : 'unavailable';
+
+    const statusText = product.available
+        ? 'Tersedia'
+        : 'Tidak Tersedia';
+
+    return `
+        <article class="product-card">
+
+            <div class="product-image">
+
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    loading="lazy"
+                >
+
+                <a
+                    href="detail.html?id=${product.id}"
+                    class="product-detail-link"
+                >
+                    Lihat detail &rsaquo;
+                </a>
+
+            </div>
+
+            <h3>${product.name}</h3>
+
+            <p><strong>${product.price}</strong></p>
+
+            <p class="status ${statusClass}">
+                ${statusText}
+            </p>
+
+        </article>
+    `;
+}
+
+
+/* =========================
+   MENAMPILKAN DETAIL PRODUK
+========================= */
+
+const detailContainer = document.getElementById('productDetail');
+
+if (detailContainer) {
+
+    // Membaca ID produk dari URL
+    const params = new URLSearchParams(window.location.search);
+    const productId = Number(params.get('id')) || 1;
+
+    // Mencari produk berdasarkan ID
+    const product = products.find(item => item.id === productId)
+        || products[0];
+
+    const statusClass = product.available
+        ? 'available'
+        : 'unavailable';
+
+    const statusText = product.available
+        ? 'Tersedia'
+        : 'Tidak Tersedia';
+
+    // Pesan WhatsApp otomatis sesuai produk
+    const whatsappMessage = encodeURIComponent(
+        `Halo, saya tertarik dengan produk ${product.name} (ID produk ${product.id}). Apakah produk ini masih tersedia?`
+    );
+
+    const whatsappLink = `https://wa.me/6285233766957?text=${whatsappMessage}`;
+
+    detailContainer.innerHTML = `
+
+        <div class="detail-image">
+
+            <img
+                src="${product.image}"
+                alt="${product.name}"
+            >
+
+        </div>
+
+        <div class="detail-copy">
+
+            <h2>${product.name.toUpperCase()}</h2>
+
+            <p class="product-price">
+                ${product.price}
+            </p>
+
+            <dl class="detail-info">
+
+                <dt>ID Anggrek</dt>
+                <dd>${product.name}</dd>
+
+                <dt>Tinggi Plant</dt>
+                <dd>± ${product.height}</dd>
+
+                <dt>Jenis</dt>
+                <dd>Anggrek</dd>
+
+                <dt>Diameter Pot</dt>
+                <dd>Informasi dapat ditanyakan</dd>
+
+                <dt>Jumlah Plant</dt>
+                <dd>${product.plant}</dd>
+
+                <dt>Spike</dt>
+                <dd>Informasi dapat ditanyakan</dd>
+
+                <dt>Harga</dt>
+                <dd>${product.price}</dd>
+
+                <dt>Ketersediaan</dt>
+                <dd>
+                    <span class="product-status ${statusClass}">
+                        ${statusText}
+                    </span>
+                </dd>
+
+            </dl>
+
+            <p class="detail-description">
+                Informasi lebih lanjut mengenai kondisi tanaman,
+                ukuran, dan ketersediaan dapat ditanyakan langsung
+                kepada Anggrek Bondowoso.
+            </p>
+
+            <a
+                class="whatsapp-button"
+                href="${whatsappLink}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Tanyakan melalui WhatsApp ↗
+            </a>
+
+        </div>
+
+    `;
+
+
+/* =========================
+   REKOMENDASI PRODUK
+========================= */
+
+    const recommendationContainer =
+        document.getElementById('recommendations');
+
+    if (recommendationContainer) {
+
+        // Produk yang sedang dibuka tidak ditampilkan sebagai rekomendasi
+        const recommendedProducts = products
+            .filter(item => item.id !== product.id && item.available)
+            .slice(0, 4);
+
+        recommendationContainer.innerHTML =
+            recommendedProducts.map(productCard).join('');
+    }
+
+}
+
+
+/* =========================
+   NAVIGASI MOBILE
+========================= */
+
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+if (menuToggle && mainNav) {
+
+    menuToggle.addEventListener('click', function() {
+        mainNav.classList.toggle('show');
+
+        const isOpen = mainNav.classList.contains('show');
+
+        menuToggle.innerHTML = isOpen ? '✕' : '☰';
+        menuToggle.setAttribute(
+            'aria-label',
+            isOpen ? 'Tutup menu' : 'Buka menu'
+        );
+    });
+
+    // Menutup menu ketika salah satu navigasi dipilih
+    mainNav.querySelectorAll('a').forEach(link => {
+
+        link.addEventListener('click', function() {
+            mainNav.classList.remove('show');
+            menuToggle.innerHTML = '☰';
+            menuToggle.setAttribute('aria-label', 'Buka menu');
+        });
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

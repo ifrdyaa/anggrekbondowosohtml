@@ -1,0 +1,647 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hubungi Kami — Anggrek Bondowoso</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --purple: #8066a8;
+    --purple-dark: #6e5897;
+    --green: #2c4036;
+    --green-2: #20362d;
+    --cream: #f5f0fa;
+    --text: #242522;
+    --muted: #72746f;
+    --shadow: 0 8px 25px #1b1b1b22;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--serif);
+    background: #fff;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+/* HEADER */
+.header {
+    height: 84px;
+    padding: 0 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 3px 12px #0000000b;
+}
+
+.brand img {
+    width: 155px;
+    max-height: 64px;
+    object-fit: contain;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 38px);
+}
+
+.nav a {
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 16px;
+    transition: .2s;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: var(--green);
+    color: white;
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: none;
+    font-size: 25px;
+    color: var(--green);
+    cursor: pointer;
+}
+
+/* CONTACT PAGE */
+.contact-page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 75px 5% 90px;
+}
+
+.section-heading {
+    text-align: center;
+    margin: 0 auto 38px;
+}
+
+.section-heading h1 {
+    font-size: clamp(30px, 4vw, 48px);
+    margin: 10px 0 20px;
+    color: var(--purple);
+}
+
+.section-heading p {
+    max-width: 650px;
+    margin: auto;
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+/* CONTACT LIST */
+.contact-list {
+    display: grid;
+    gap: 18px;
+    margin: 55px 0;
+}
+
+.contact-item {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+    padding: 24px 30px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    border: 1px solid #eee;
+    transition: .25s;
+    background: #fff;
+}
+
+.contact-item:hover {
+    transform: translateY(-3px);
+    border-color: #d7c8e9;
+}
+
+.contact-item > span {
+    width: 70px;
+    height: 70px;
+    min-width: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cream);
+    color: var(--purple);
+    border-radius: 50%;
+    font-size: 32px;
+}
+
+.contact-item b {
+    font-size: 20px;
+    color: var(--green);
+}
+
+.contact-item p {
+    margin: 7px 0 0;
+    color: var(--purple);
+    font-size: 17px;
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+/* MAP */
+.map-placeholder {
+    min-height: 330px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #d8dfd0, #f0eee7);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    padding: 35px;
+}
+
+.map-placeholder span {
+    font-size: 23px;
+    line-height: 1.5;
+}
+
+.map-placeholder .map-icon {
+    font-size: 60px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 23px;
+    border-radius: 30px;
+    background: var(--green);
+    color: white;
+    font: 600 14px var(--sans);
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    background: var(--green-2);
+}
+
+/* FOOTER */
+.footer {
+    background: var(--green);
+    color: #eee;
+    padding: 55px 5% 30px;
+    margin-top: 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.2fr 1.2fr;
+    gap: 30px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.footer-logo {
+    width: 170px;
+    max-width: 100%;
+    margin-bottom: 15px;
+    object-fit: contain;
+}
+
+.footer p,
+.footer a {
+    font: 13px/1.8 var(--sans);
+    color: #d5dbd6;
+}
+
+.footer a {
+    display: block;
+    margin-bottom: 8px;
+    transition: .2s;
+}
+
+.footer a:hover {
+    color: #d8baff;
+}
+
+.footer h4 {
+    font: 600 12px var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #a8b0aa;
+    margin-top: 35px;
+    padding-top: 20px;
+    font: 12px var(--sans);
+    color: #d5dbd6;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* WHATSAPP FLOAT */
+.wa-float {
+    position: fixed;
+    right: 25px;
+    bottom: 24px;
+    z-index: 25;
+    width: 65px;
+    height: 65px;
+    transition: .25s;
+}
+
+.wa-float:hover {
+    transform: scale(1.1);
+}
+
+.wa-float img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* TABLET */
+@media(max-width: 850px) {
+
+    .header {
+        height: 70px;
+        padding: 0 4%;
+    }
+
+    .brand img {
+        width: 130px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        box-shadow: var(--shadow);
+        padding: 18px;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .nav.show {
+        display: flex;
+    }
+
+    .nav a {
+        width: 100%;
+        text-align: center;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* MOBILE */
+@media(max-width: 520px) {
+
+    .contact-page {
+        padding: 45px 5% 60px;
+    }
+
+    .section-heading h1 {
+        font-size: 32px;
+    }
+
+    .section-heading p {
+        font-size: 15px;
+    }
+
+    .contact-list {
+        margin: 35px 0;
+        gap: 14px;
+    }
+
+    .contact-item {
+        padding: 17px;
+        gap: 13px;
+        border-radius: 14px;
+    }
+
+    .contact-item > span {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        font-size: 23px;
+    }
+
+    .contact-item b {
+        font-size: 16px;
+    }
+
+    .contact-item p {
+        font-size: 13px;
+    }
+
+    .map-placeholder {
+        min-height: 250px;
+        padding: 22px;
+    }
+
+    .map-placeholder span {
+        font-size: 17px;
+    }
+
+    .map-placeholder .map-icon {
+        font-size: 45px;
+    }
+
+    .footer {
+        padding: 40px 6% 25px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .footer-logo {
+        width: 150px;
+    }
+
+    .wa-float {
+        width: 55px;
+        height: 55px;
+        right: 15px;
+        bottom: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+
+    <a class="brand" href="index.html">
+        <img src="assets/logo_ungu.png" alt="Anggrek Bondowoso">
+    </a>
+
+    <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">
+        ☰
+    </button>
+
+    <nav class="nav">
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="perawatan.html">Perawatan</a>
+        <a href="tentang.html">Tentang</a>
+        <a class="active" href="kontak.html">Hubungi Kami</a>
+    </nav>
+
+</header>
+
+<!-- MAIN -->
+<main class="contact-page">
+
+    <div class="section-heading">
+        <h1>Hubungi Kami</h1>
+
+        <p>
+            Terhubung langsung dengan kami melalui saluran komunikasi
+            dan media sosial di bawah ini.
+        </p>
+    </div>
+
+    <!-- INFORMASI KONTAK -->
+    <div class="contact-list">
+
+        <!-- ALAMAT -->
+        <a class="contact-item"
+           href="https://maps.google.com/?q=Jl.+KH.+Agus+Salim+Bondowoso"
+           target="_blank">
+
+            <span>⌖</span>
+
+            <div>
+                <b>Alamat Utama</b>
+                <p>Jl. KH. Agus Salim Gg. I No. 03, Bondowoso, Jawa Timur</p>
+            </div>
+
+        </a>
+
+        <!-- EMAIL -->
+        <a class="contact-item"
+           href="mailto:anggrekbondowoso@gmail.com">
+
+            <span>✉</span>
+
+            <div>
+                <b>Alamat Email</b>
+                <p>anggrekbondowoso@gmail.com</p>
+            </div>
+
+        </a>
+
+        <!-- TELEPON -->
+        <a class="contact-item"
+           href="https://wa.me/6285233766957"
+           target="_blank">
+
+            <span>☎</span>
+
+            <div>
+                <b>Nomor Telepon</b>
+                <p>+62 852-3376-6957</p>
+            </div>
+
+        </a>
+
+        <!-- INSTAGRAM -->
+        <a class="contact-item"
+           href="https://instagram.com/anggrekbondowoso"
+           target="_blank">
+
+            <span>◎</span>
+
+            <div>
+                <b>Instagram</b>
+                <p>@anggrekbondowoso</p>
+            </div>
+
+        </a>
+
+        <!-- TIKTOK -->
+        <a class="contact-item"
+           href="https://tiktok.com/@anggrek_bondowoso"
+           target="_blank">
+
+            <span>♪</span>
+
+            <div>
+                <b>TikTok</b>
+                <p>@anggrek_bondowoso</p>
+            </div>
+
+        </a>
+
+    </div>
+
+    <!-- GOOGLE MAPS -->
+    <div class="map-placeholder">
+
+        <div class="map-icon">📍</div>
+
+        <span>
+            Anggrek Bondowoso<br>
+            Bondowoso, Jawa Timur
+        </span>
+
+        <a class="btn"
+           href="https://maps.google.com/?q=Anggrek+Bondowoso"
+           target="_blank">
+            Lihat di Google Maps ↗
+        </a>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <!-- LOGO DAN DESKRIPSI -->
+        <div>
+            <img class="footer-logo"
+                 src="assets/logo_putih.png"
+                 alt="Anggrek Bondowoso">
+
+            <p>Indahnya Anggrek, Tumbuh Dari Perhatian</p>
+
+            <p>
+                Menyediakan tanaman anggrek pilihan untuk mempercantik
+                rumah dan lingkungan Anda.
+            </p>
+        </div>
+
+        <!-- HALAMAN -->
+        <div>
+            <h4>Halaman Lain</h4>
+
+            <a href="index.html">Beranda</a>
+            <a href="katalog.html">Katalog</a>
+            <a href="perawatan.html">Perawatan</a>
+            <a href="tentang.html">Tentang</a>
+            <a href="kontak.html">Hubungi Kami</a>
+        </div>
+
+        <!-- KONTAK -->
+        <div>
+            <h4>Kontak</h4>
+
+            <a href="https://wa.me/6285233766957">
+                ☎ 0852-3376-6957
+            </a>
+
+            <a href="mailto:anggrekbondowoso@gmail.com">
+                ✉ anggrekbondowoso@gmail.com
+            </a>
+        </div>
+
+        <!-- MEDIA SOSIAL -->
+        <div>
+            <h4>Sosial Media</h4>
+
+            <a href="https://instagram.com/anggrekbondowoso"
+               target="_blank">
+                ◎ @anggrekbondowoso
+            </a>
+
+            <a href="https://tiktok.com/@anggrek_bondowoso"
+               target="_blank">
+                ♪ @anggrek_bondowoso
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        Copyright 2026 Anggrek Bondowoso. All Rights Reserved.
+    </div>
+
+</footer>
+
+<!-- WHATSAPP FLOATING -->
+<a class="wa-float"
+   href="https://wa.me/6285233766957"
+   target="_blank"
+   aria-label="Chat WhatsApp">
+
+    <img src="assets/wa.png" alt="WhatsApp">
+
+</a>
+
+<!-- JAVASCRIPT -->
+<script>
+
+/* MENU RESPONSIVE */
+const menuToggle = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('.nav');
+
+menuToggle.addEventListener('click', function() {
+
+    navigation.classList.toggle('show');
+
+    const isOpen = navigation.classList.contains('show');
+
+    menuToggle.setAttribute('aria-expanded', isOpen);
+
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+
+});
+
+/* TUTUP MENU KETIKA LINK DIKLIK */
+document.querySelectorAll('.nav a').forEach(link => {
+
+    link.addEventListener('click', function() {
+
+        navigation.classList.remove('show');
+        menuToggle.textContent = '☰';
+        menuToggle.setAttribute('aria-expanded', 'false');
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tentang — Anggrek Bondowoso</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--purple:#8066a8;--purple-dark:#6e5897;--green:#2c4036;--green-2:#20362d;--cream:#f5f0fa;--text:#242522;--muted:#72746f;--shadow:0 8px 25px #1b1b1b22;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font-family:var(--serif);background:#fff}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.header{height:84px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 12px #0000000b}
+.brand img{width:155px;max-height:64px;object-fit:contain}
+.nav{display:flex;align-items:center;gap:clamp(16px,3vw,38px)}
+.nav a{padding:10px 17px;border-radius:30px;font-size:16px;transition:.2s}
+.nav a:hover,.nav a.active{background:var(--green);color:white}
+.menu-toggle{display:none;border:0;background:none;font-size:25px;color:var(--green)}
+.hero{min-height:500px;background:var(--purple);color:#fff;position:relative;display:flex;align-items:center;padding:70px 9%;overflow:hidden}
+.hero-copy{position:relative;z-index:2;max-width:520px}
+.eyebrow{text-transform:uppercase;letter-spacing:2.3px;font:600 12px var(--sans);color:inherit;opacity:.78}
+.hero h1{font-size:clamp(42px,5vw,68px);line-height:1.1;margin:14px 0 24px}
+.hero h1 em{font-style:italic}
+.hero-copy>p:not(.eyebrow){font-size:20px;line-height:1.55;max-width:440px}
+.hero-flower{position:absolute;right:-4%;top:0;height:100%;width:53%;object-fit:cover;mix-blend-mode:screen;opacity:.9;mask-image:linear-gradient(to left,black 70%,transparent);filter:saturate(1.2)}
+.btn{display:inline-flex;align-items:center;gap:18px;padding:13px 21px;border-radius:30px;background:var(--green);color:white;font:600 14px var(--sans);margin-top:16px;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:var(--green-2)}
+.btn-light{background:#fff;color:var(--green)}
+.qualities{display:grid;grid-template-columns:repeat(3,1fr);margin:-38px auto 0;position:relative;z-index:3;width:min(86%,1000px);box-shadow:var(--shadow)}
+.qualities div{padding:25px 20px;text-align:center;text-transform:uppercase;font-weight:700;font-size:17px;background:var(--green);color:white}
+.qualities div:nth-child(2){background:var(--cream);color:var(--green)}
+.section{padding:85px 6%}
+.section-heading{text-align:center;margin:0 auto 38px}
+.section-heading h1,.section-heading h2{font-size:clamp(27px,3vw,38px);margin:10px 0;color:var(--purple)}
+.section-heading p{color:var(--muted);font:15px var(--sans)}
+.product-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.product-card{min-width:0}
+.product-card .product-image{height:260px;border-radius:15px;overflow:hidden;background:#f6f3f8;box-shadow:var(--shadow);position:relative}
+.product-image img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.product-card h3{font-size:18px;margin:13px 0 4px}
+.product-card p{font:14px var(--sans);margin:4px 0;color:var(--muted)}
+.status{font:600 13px var(--sans);color:#286154}
+.status.unavailable{color:#c33}
+.product-image.unavailable img{filter:grayscale(1)}
+.detail-link{position:absolute;bottom:12px;right:12px;background:#ffffffdb;border-radius:20px;padding:9px 12px;font:600 12px var(--sans)}
+.text-link{display:block;width:max-content;margin:35px auto 0;color:var(--purple);font-weight:700;border-bottom:1px solid var(--purple);padding-bottom:6px}
+.about-preview{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--green);color:white;min-height:500px}
+.about-photo{height:100%;padding:45px}
+.about-photo img{width:100%;height:100%;object-fit:cover;min-height:360px}
+.about-text{padding:55px 8% 55px 4%;background:var(--purple);line-height:1.6;font-size:17px}
+.about-text h2{font-size:32px}
+.faq-section{padding-top:70px;padding-bottom:90px}
+.faq-box{max-width:940px;margin:auto;background:var(--purple);padding:20px;border-radius:18px;box-shadow:var(--shadow)}
+.searchbox{display:flex;background:#fff;border-radius:25px;padding:8px 16px;margin-bottom:14px}
+.searchbox input{border:0;outline:0;width:100%;background:transparent}
+.faq-item{background:#fff;border-radius:12px;margin:9px 0;overflow:hidden}
+.faq-question{border:0;background:none;width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 17px;text-align:left;cursor:pointer;color:var(--green);font-weight:600}
+.faq-answer{display:none;padding:0 17px 15px;font:14px/1.6 var(--sans);color:#60625d}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question span{transform:rotate(180deg)}
+.catalog-page,.detail-page,.contact-page{padding:50px 4% 90px}
+.catalog-tools{display:flex;justify-content:space-between;gap:16px;align-items:center;margin:0 auto 28px;max-width:1200px}
+.catalog-tools input{padding:13px 16px;border:1px solid #ddd;border-radius:30px;min-width:230px;outline-color:var(--purple)}
+.filter-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid #ddd;background:white;border-radius:22px;padding:10px 16px;cursor:pointer}
+.filter.active,.filter:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:1200px;margin:auto}
+.catalog-grid .product-image{height:310px}
+.catalog-grid .product-card h3{font-size:19px}
+.detail-layout{max-width:1100px;margin:20px auto 70px;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.detail-image{height:480px;background:#f6f3f8;border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.detail-image img{width:100%;height:100%;object-fit:contain}
+.detail-copy h2{font-size:44px;color:var(--purple);margin:0 0 25px}
+.detail-copy dl{display:grid;grid-template-columns:155px 1fr;gap:12px;font-size:18px}
+.detail-copy dt{font-weight:700}
+.detail-copy dd{margin:0}
+.detail-copy .btn{margin-top:28px}
+.care-title{text-align:center;padding:50px 5%;background:#fff;box-shadow:var(--shadow)}
+.care-title h1{color:var(--purple);font-size:clamp(25px,3vw,38px);line-height:1.3}
+.care-title p{color:var(--muted)}
+.care-content{max-width:1100px;margin:80px auto;display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center;padding:0 4%}
+.qr-card{background:var(--purple);padding:30px;text-align:center;color:white;box-shadow:var(--shadow);border-radius:8px}
+.qr-faux{font-size:24px;font-weight:700;letter-spacing:3px}
+.qr-pattern{font-size:65px;line-height:1.4;margin:15px auto;max-width:260px;letter-spacing:5px;border:8px solid white;padding:10px}
+.care-info h2{color:var(--green);font-size:30px;text-transform:uppercase}
+.care-slider{background:var(--purple);color:white;padding:45px 35px;min-height:300px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between}
+.care-slider h3{font-size:26px;line-height:1.5;text-align:center}
+.care-slider p{text-align:center;line-height:1.5}
+.slider-controls{display:flex;align-items:center;justify-content:space-between}
+.slider-controls button{border:0;background:transparent;font-size:40px;color:white;cursor:pointer}
+.about-page{padding-bottom:80px}
+.about-banner{background:var(--purple);padding:50px;text-align:center;color:white}
+.about-banner h1{font-size:34px}
+.about-card{max-width:1200px;margin:-5px auto 50px;background:white;box-shadow:var(--shadow);padding:50px;display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about-card img{width:100%;height:350px;object-fit:cover;border-radius:18px}
+.about-card h2{font-size:28px}
+.about-card p{font-size:18px;line-height:1.5}
+.about-card h3{margin-top:30px}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:8px;color:var(--muted)}
+.hours b{color:var(--purple)}
+.about-story{max-width:1150px;margin:40px auto;display:grid;grid-template-columns:2fr 1fr;gap:55px;align-items:center;padding:0 5%}
+.about-story p{font-size:20px;line-height:1.7;text-align:justify}
+.about-story img{width:100%;max-height:500px;object-fit:contain}
+.contact-page{max-width:1200px;margin:auto}
+.contact-page .section-heading p{max-width:600px;margin:20px auto;font-size:19px;line-height:1.5}
+.contact-list{display:grid;gap:15px;margin:55px 0}
+.contact-item{display:flex;gap:25px;align-items:center;padding:22px 30px;border-radius:18px;box-shadow:var(--shadow);border:1px solid #eee;transition:.2s}
+.contact-item:hover{transform:translateY(-2px)}
+.contact-item>span{width:70px;text-align:center;font-size:35px}
+.contact-item b{font-size:20px}
+.contact-item p{margin:5px 0;color:var(--purple);font-size:18px}
+.map-placeholder{min-height:300px;border-radius:16px;background:linear-gradient(135deg,#d8dfd0,#f0eee7);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;text-align:center;padding:30px}
+.map-placeholder span{font-size:22px}
+.footer{background:var(--green);color:#eee;padding:55px 5% 30px;margin-top:50px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1.2fr;gap:30px}
+.footer-logo{width:170px;filter:none;object-fit:contain}
+.footer p,.footer a{font:13px/1.7 var(--sans);color:#d5dbd6}
+.footer h4{font:12px var(--sans);text-transform:uppercase;letter-spacing:1px}
+.footer-bottom{border-top:1px solid #a8b0aa;margin-top:35px;padding-top:20px;font:12px var(--sans);color:#d5dbd6}
+.wa-float{position:fixed;right:25px;bottom:24px;z-index:25;width:58px;height:58px;border-radius:50%;background:none;box-shadow:none;display:block;border:none}
+.wa-float img{width:100%;height:100%;object-fit:contain}
+@media(max-width:850px){
+.header{height:70px;padding:0 4%}
+.brand img{width:130px}
+.menu-toggle{display:block}
+.nav{display:none;position:absolute;top:70px;left:0;right:0;background:white;box-shadow:var(--shadow);padding:18px;flex-direction:column;gap:6px}
+.nav.show{display:flex}
+.nav a{width:100%;text-align:center}
+.hero{min-height:450px;padding:55px 7%}
+.hero-copy{max-width:60%}
+.hero-copy>p:not(.eyebrow){font-size:17px}
+.hero-flower{width:58%;right:-15%}
+.qualities{width:92%}
+.qualities div{font-size:13px;padding:19px 10px}
+.product-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.catalog-tools{align-items:stretch;flex-direction:column}
+.detail-layout{gap:30px}
+.about-preview{grid-template-columns:1fr}
+.about-photo{padding:25px}
+.about-text{padding:35px 7%}
+.care-content,.about-card,.about-story{grid-template-columns:1fr}
+.about-card{margin:0 5%;padding:25px}
+.about-story{padding:0 6%}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+.hero{min-height:520px;align-items:flex-end;padding-bottom:45px}
+.hero-copy{max-width:100%}
+.hero-flower{width:100%;height:60%;right:-20%;top:-5%;opacity:.55}
+.hero h1{font-size:42px}
+.qualities{margin-top:-15px}
+.qualities div{font-size:11px;padding:16px 6px}
+.section{padding:60px 5%}
+.product-strip{grid-template-columns:1fr 1fr;gap:13px}
+.product-card .product-image{height:190px}
+.catalog-grid{grid-template-columns:1fr 1fr;gap:13px}
+.catalog-grid .product-image{height:190px}
+.catalog-page,.detail-page,.contact-page{padding:35px 4% 60px}
+.detail-layout{grid-template-columns:1fr}
+.detail-image{height:320px}
+.detail-copy h2{font-size:34px}
+.detail-copy dl{grid-template-columns:125px 1fr;font-size:15px}
+.care-content{margin:45px auto;gap:22px}
+.qr-card{padding:20px}
+.qr-pattern{font-size:40px}
+.care-slider{padding:28px 22px}
+.about-card img{height:250px}
+.about-story p{font-size:17px}
+.contact-item{padding:17px;gap:10px}
+.contact-item>span{width:42px;font-size:27px}
+.contact-item b{font-size:16px}
+.contact-item p{font-size:14px}
+.footer-grid{grid-template-columns:1fr;gap:15px}
+.wa-float{width:52px;height:52px;right:15px;bottom:15px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+<a class="brand" href="index.html">
+<img src="assets/logo_ungu.png" alt="Anggrek Bondowoso">
+</a>
+<button class="menu-toggle" aria-label="Buka menu">☰</button>
+<nav class="nav">
+<a href="index.html">Beranda</a>
+<a href="katalog.html">Katalog</a>
+<a href="perawatan.html">Perawatan</a>
+<a class="active" href="tentang.html">Tentang</a>
+<a href="kontak.html">Hubungi Kami</a>
+</nav>
+</header>
+
+<main class="about-page">
+<section class="about-banner">
+<h1>Tentang Kami</h1>
+</section>
+
+<section class="about-card">
+<img src="assets/banner.png" alt="Anggrek Bondowoso">
+<div>
+<h2>Anggrek Bondowoso</h2>
+<p>Menghadirkan keindahan anggrek dengan beragam pilihan tanaman yang memikat, serta informasi perawatan untuk membantu Anda menjaga keindahannya.</p>
+<h3>Jam Buka</h3>
+<div class="hours">
+<span>Senin – Jumat</span>
+<b>08.00 – 16.00</b>
+<span>Sabtu – Minggu</span>
+<b>09.00 – 16.00</b>
+</div>
+</div>
+</section>
+
+<section class="about-story">
+<div>
+<p>Anggrek Bondowoso hadir bagi siapa saja yang menyukai anggrek, baik pemula maupun penghobi, tanpa harus menjadi seorang kolektor. Kami percaya bahwa menikmati anggrek tidak selalu harus dimulai dari pengetahuan yang mendalam, tetapi dapat dimulai dari ketertarikan terhadap keindahan dan keinginan untuk merawatnya.</p>
+
+<p>Kami mengutamakan kualitas dan kondisi tanaman, sehingga setiap anggrek yang tersedia dipilih dan dirawat dengan memperhatikan kebutuhan pertumbuhannya.</p>
+</div>
+<img src="assets/batangkriting.png" alt="Tanaman anggrek">
+</section>
+</main>
+
+<footer class="footer"></footer>
+
+<a class="wa-float" href="https://wa.me/6285233766957" target="_blank" aria-label="Chat WhatsApp">
+<img src="assets/wa.png" alt="WhatsApp">
+</a>
+
+<script>
+const products=[
+{id:1,name:'Airy Peach',price:'Rp. 10.000.000',image:'assets/orchid-1.jpg',available:true,height:'30–50 cm',plant:'3 batang'},
+{id:2,name:'Airy Peach',price:'Rp. 10.000.000',image:'assets/orchid-2.jpg',available:true,height:'30–50 cm',plant:'2 batang'},
+{id:3,name:'Airy Peach',price:'Rp. 10.000.000',image:'assets/orchid-3.jpg',available:true,height:'35–55 cm',plant:'3 batang'},
+{id:4,name:'Airy Peach',price:'Rp. 10.000.000',image:'assets/orchid-4.jpg',available:true,height:'30–50 cm',plant:'1 batang'},
+{id:5,name:'Airy Peach',price:'Rp. 10.000.000',image:'assets/orchid-5.jpg',available:true,height:'30–50 cm',plant:'2 batang'},
+{id:6,name:'Airy Peach',price:'Rp. 10.000.000',image:'assets/orchid-6.jpg',available:true,height:'30–50 cm',plant:'3 batang'},
+{id:7,name:'Airy Peach',price:'Rp. 10.000.000',image:'assets/orchid-7.jpg',available:true,height:'30–50 cm',plant:'2 batang'},
+{id:8,name:'Airy Peach',price:'Rp. 10.000.000',image:'assets/orchid-8.jpg',available:true,height:'30–50 cm',plant:'2 batang'},
+{id:9,name:'Airy Peach',price:'Rp. 10.000.000',image:'assets/orchid-9.jpg',available:true,height:'30–50 cm',plant:'3 batang'},
+{id:10,name:'Airy Peach',price:'Rp. 10.000.000',image:'assets/orchid-10.jpg',available:false,height:'30–50 cm',plant:'2 batang'},
+{id:11,name:'Airy Peach',price:'Rp. 10.000.000',image:'assets/orchid-11.jpg',available:false,height:'30–50 cm',plant:'1 batang'},
+{id:12,name:'Airy Peach',price:'Rp. 10.000.000',image:'assets/orchid-12.jpg',available:false,height:'30–50 cm',plant:'2 batang'}
+];
+
+const faqData=[
+['Bagaimana cara memesan anggrek?','Pilih produk yang Anda minati di katalog, lalu tekan tombol hubungi penjual pada detail produk untuk melanjutkan pemesanan melalui WhatsApp.'],
+['Apakah semua anggrek di sini asli dari Bondowoso?','Anggrek Bondowoso merupakan usaha lokal yang berlokasi di Bondowoso, Jawa Timur. Silakan hubungi kami untuk informasi asal tanaman tertentu.'],
+['Apakah anggrek yang dijual sudah berbunga?','Kondisi tanaman dapat berbeda. Silakan periksa informasi produk atau tanyakan ketersediaan bunga terbaru melalui WhatsApp.'],
+['Apakah anggrek bisa dikirim luar kota atau luar pulau?','Pengiriman dapat dikonsultasikan terlebih dahulu melalui WhatsApp agar metode pengiriman disesuaikan dengan kondisi tanaman dan tujuan.'],
+['Berapa lama estimasi pengiriman?','Estimasi bergantung pada alamat tujuan dan jasa pengiriman. Hubungi kami untuk mendapatkan perkiraan yang lebih sesuai.']
+];
+
+function productCard(p){
+return `<article class="product-card">
+<div class="product-image ${p.available?'':'unavailable'}">
+<img src="${p.image}" alt="${p.name}" loading="lazy">
+<a class="detail-link" href="detail.html?id=${p.id}">Lihat detail ›</a>
+</div>
+<h3>${p.name}</h3>
+<p><strong>${p.price}</strong></p>
+<p class="status ${p.available?'':'unavailable'}">${p.available?'Tersedia':'Tidak Tersedia'}</p>
+</article>`;
+}
+
+function footer(){
+return `<div class="footer-grid">
+<div>
+<img class="footer-logo" src="assets/logo_hijau.png" alt="Anggrek Bondowoso">
+<p>Indahnya Anggrek, Tumbuh Dari Perhatian</p>
+<p>Menyediakan tanaman anggrek pilihan untuk mempercantik rumah dan lingkungan Anda.</p>
+</div>
+<div>
+<h4>Halaman Lain</h4>
+<a href="index.html">Beranda</a><br>
+<a href="katalog.html">Katalog</a><br>
+<a href="perawatan.html">Perawatan</a><br>
+<a href="tentang.html">Tentang</a><br>
+<a href="kontak.html">Kontak Kami</a>
+</div>
+<div>
+<h4>Kontak</h4>
+<p>☎ &nbsp;0852-3376-6957</p>
+<p>✉ &nbsp;anggrekbondowoso@gmail.com</p>
+</div>
+<div>
+<h4>Sosial Media</h4>
+<p>◎ &nbsp;@anggrekbondowoso</p>
+<p>♪ &nbsp;@anggrek_bondowoso</p>
+</div>
+</div>
+<div class="footer-bottom">Copyright 2026 Anggrek Bondowoso. All Rights Reserved.</div>`;
+}
+
+document.querySelectorAll('.footer').forEach(f=>f.innerHTML=footer());
+
+document.querySelectorAll('.menu-toggle').forEach(b=>b.addEventListener('click',()=>{
+document.querySelector('.nav')?.classList.toggle('show')
+}));
+
+const featured=document.getElementById('featured');
+if(featured)featured.innerHTML=products.slice(0,4).map(productCard).join('');
+
+const grid=document.getElementById('catalogGrid');
+let currentFilter='all';
+
+function renderCatalog(){
+if(!grid)return;
+const search=(document.getElementById('productSearch')?.value||'').toLowerCase();
+grid.innerHTML=products.filter(p=>(currentFilter==='all'||(currentFilter==='available'?p.available:!p.available))&&p.name.toLowerCase().includes(search)).map(productCard).join('')||'<p>Produk tidak ditemukan.</p>';
+}
+
+renderCatalog();
+
+document.getElementById('productSearch')?.addEventListener('input',renderCatalog);
+
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+currentFilter=btn.dataset.filter;
+document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===btn));
+renderCatalog();
+}));
+
+const detail=document.getElementById('productDetail');
+
+if(detail){
+const id=Number(new URLSearchParams(location.search).get('id'))||1;
+const p=products.find(x=>x.id===id)||products[0];
+
+detail.innerHTML=`<div class="detail-image ${p.available?'':'unavailable'}">
+<img src="${p.image}" alt="${p.name}">
+</div>
+<div class="detail-copy">
+<h2>${p.name.toUpperCase()}</h2>
+<dl>
+<dt>ID Anggrek</dt><dd>${p.name}</dd>
+<dt>Tinggi Plant</dt><dd>± ${p.height}</dd>
+<dt>Jenis</dt><dd>Anggrek</dd>
+<dt>Diameter Pot</dt><dd>Informasi dapat ditanyakan</dd>
+<dt>Jumlah Plant</dt><dd>${p.plant}</dd>
+<dt>Spike</dt><dd>Informasi dapat ditanyakan</dd>
+<dt>Harga</dt><dd>${p.price}</dd>
+<dt>Ketersediaan</dt><dd class="status ${p.available?'':'unavailable'}">${p.available?'Tersedia':'Tidak tersedia'}</dd>
+</dl>
+<a class="btn" href="https://wa.me/6285233766957?text=${encodeURIComponent('Halo, saya tertarik dengan '+p.name+' (produk '+p.id+'). Apakah masih tersedia?')}" target="_blank">Tanyakan melalui WhatsApp ↗</a>
+</div>`;
+
+const rec=document.getElementById('recommendations');
+if(rec)rec.innerHTML=products.filter(x=>x.id!==p.id&&x.available).slice(0,4).map(productCard).join('');
+}
+
+const faq=document.getElementById('faqList');
+
+if(faq){
+faq.innerHTML=faqData.map((q,i)=>`<article class="faq-item">
+<button class="faq-question" type="button">${q[0]} <span>⌄</span></button>
+<div class="faq-answer">${q[1]}</div>
+</article>`).join('');
+
+faq.querySelectorAll('.faq-question').forEach(btn=>btn.addEventListener('click',()=>{
+btn.parentElement.classList.toggle('open')
+}));
+
+document.getElementById('faqSearch')?.addEventListener('input',e=>{
+const term=e.target.value.toLowerCase();
+faq.querySelectorAll('.faq-item').forEach(item=>item.style.display=item.textContent.toLowerCase().includes(term)?'':'none')
+});
+}
+
+const careSteps=[
+['1. Keluarkan bunga dari kardus paket dengan hati-hati.','Jaga bagian batang dan akar agar tidak tertarik atau patah.'],
+['2. Periksa kondisi tanaman dan media tanam.','Pastikan tanaman tidak mengalami kerusakan selama perjalanan.'],
+['3. Letakkan anggrek di tempat yang teduh terlebih dahulu.','Hindari paparan matahari langsung saat tanaman beradaptasi.'],
+['4. Sesuaikan penyiraman dan perawatan.','Perhatikan kondisi media dan kebutuhan tanaman sebelum menyiram.']
+];
+
+let careIndex=0;
+const slide=document.getElementById('careSlide');
+
+function showCare(){
+if(slide)slide.innerHTML=`<h3>${careSteps[careIndex][0]}</h3><p>${careSteps[careIndex][1]}</p>`;
+const dots=document.getElementById('careDots');
+if(dots)dots.textContent=careSteps.map((_,i)=>i===careIndex?'●':'○').join(' ');
+}
+
+document.getElementById('carePrev')?.addEventListener('click',()=>{
+careIndex=(careIndex+careSteps.length-1)%careSteps.length;
+showCare();
+});
+
+document.getElementById('careNext')?.addEventListener('click',()=>{
+careIndex=(careIndex+1)%careSteps.length;
+showCare();
+});
+
+showCare();
+</script>
+
+</body>
+</html>
+```
